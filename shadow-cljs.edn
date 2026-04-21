@@ -1,0 +1,9 @@
+;; shadow-cljs.edn
+{:deps {:lein true} ;; 告诉 shadow-cljs 直接从 project.clj 读取依赖
+ :builds
+ {:my-library
+  {:target :esm              ;; 目标格式：ES Module
+   :output-dir "out/lib"     ;; 输出目录
+   :modules
+   {:main {:exports {greet my-demo-clj.core/greet}}} ;; 导出哪些函数给 JS
+   }}}
