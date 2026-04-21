@@ -16,4 +16,7 @@
   (greet "Clojure Learner")
   )
 
+(greet "Ada")
+
+
 

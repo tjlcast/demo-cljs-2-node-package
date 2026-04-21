@@ -2,8 +2,24 @@
   "name": "cljs-lib",
   "version": "1.0.0",
   "description": "ClojureScript library for TypeScript consumption",
+  "type": "module",
+  "main": "./out/lib/main.js",
+  "module": "./out/lib/main.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./out/lib/main.js",
+      "default": "./out/lib/main.js"
+    }
+  },
+  "files": [
+    "out/lib",
+    "types"
+  ],
   "scripts": {
     "build": "npx shadow-cljs release my-library",
+    "test": "npx shadow-cljs compile test && node out/test/node-tests.cjs",
     "clean": "rm -rf dist"
   },
   "devDependencies": {

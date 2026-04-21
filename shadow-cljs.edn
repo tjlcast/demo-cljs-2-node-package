@@ -1,9 +1,30 @@
+;; ;; shadow-cljs.edn
+;; {:lein true ;; 告诉 shadow-cljs 直接从 project.clj 读取依赖
+;;  :builds
+;;  {:my-library
+;;   {:target :esm              ;; 目标格式：ES Module
+;;    :output-dir "out/lib"     ;; 输出目录
+;;    :modules
+;;    {:main {:exports {greet my-demo-clj.core/greet}}} ;; 导出哪些函数给 JS
+;;    }}}
+;; 
+
+
 ;; shadow-cljs.edn
-{:deps {:lein true} ;; 告诉 shadow-cljs 直接从 project.clj 读取依赖
- :builds
- {:my-library
-  {:target :esm              ;; 目标格式：ES Module
-   :output-dir "out/lib"     ;; 输出目录
-   :modules
-   {:main {:exports {greet my-demo-clj.core/greet}}} ;; 导出哪些函数给 JS
-   }}}
+  {:source-paths ["src" "test"]
+
+   :dependencies []
+
+   :builds
+   {:my-library
+    {:target :esm
+     :output-dir "out/lib"
+     :modules
+     {:main
+      {:entries [my-demo-clj.core]
+       :exports {greet my-demo-clj.core/greet
+                 processTransactions my-demo-clj.core/process-transactions}}}}
+
+    :test
+    {:target :node-test
+     :output-to "out/test/node-tests.cjs"}}}
