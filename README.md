@@ -2,6 +2,10 @@
 
 `cljs-lib` is a ClojureScript library packaged as an ES module for React and TypeScript projects.
 
+Chinese step-by-step tutorial:
+
+- [`doc/intro.md`](doc/intro.md)
+
 It currently exports:
 
 - `greet(name)`: returns a greeting string.
